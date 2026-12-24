@@ -90,7 +90,7 @@ export default function HomeBannerCarousel() {
                 height={600}
                 sizes="(max-width: 520px) 100vw, 460px"
                 className="home-banner__img"
-                priority={banner.href === BANNERS[0].href}
+                loading="lazy"
               />
             </a>
           ))}

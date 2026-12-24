@@ -1,5 +1,5 @@
 import type { Sitio } from "@/types/sitio";
-import { clp } from "@/lib/precios";
+import { clp, planLabel } from "@/lib/precios";
 import ChimbisValoresRegiones from "@/components/ChimbisValoresRegiones";
 import ValoresTabla from "@/components/ValoresTabla";
 import SkokkaValoresFlyers from "@/components/SkokkaValoresFlyers";
@@ -35,8 +35,21 @@ const LOCANTO_ORDER: LocantoPlan[] = ["TOP", "GALERIA", "TOP_GALERIA"];
 const ESCORCITAS_DIAS_ORDER: EscorcitasDias[] = [1, 3, 7];
 const ESCORCITAS_PLAN_ORDER: EscorcitasPlan[] = ["TOP", "PREMIUM", "GOLD"];
 
-export function TablaValoresSkokka({ sitio: _sitio }: { sitio: Sitio }) {
-  return <SkokkaValoresFlyers />;
+export function TablaValoresSkokka({ sitio }: { sitio: Sitio }) {
+  return <>
+   {(["diurno","madrugada"] as const).map(modo=>{
+     const filas=Object.entries(sitio[modo]).map(([id,precios])=>{
+       const [subidas,dias]=id.split("-").map(Number);
+       return {id,etiqueta:planLabel(subidas,dias),valores:sitio.niveles.map(n=>precios[n.id]>0?clp(precios[n.id]):"—")};
+     });
+     return filas.length>0 && <section key={modo} className="valores-block">
+       <h2 className="valores-h2">{modo==="diurno"?"Precio por un horario diurno":"Precio por bloque de madrugada"}</h2>
+       <ValoresTabla columnas={["Pack",...sitio.niveles.map(n=>n.nombre)]} filas={filas}/>
+     </section>
+   })}
+   <p className="valores-note">Valores en pesos chilenos. Para combinar horarios y consultar descuentos, usa el cotizador.</p>
+   <SkokkaValoresFlyers/>
+  </>;
 }
 
 export function TablaValoresChimbis({

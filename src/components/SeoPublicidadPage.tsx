@@ -130,6 +130,9 @@ export default function SeoPublicidadPage({ landing }: { landing: PublicidadLand
           </section>
         )}
 
+        {landing.cities.length>0 && <section className="anuncios-block"><h2 className="anuncios-h2">Cotizar en {landing.cities[0]}</h2>
+        <p>Para {landing.cities.join(", ")}, elige «Otra ciudad» en <Link href="/chimbis-valores">valores de Chimbis</Link>. Confirma la comuna y las fechas antes de publicar.</p>
+        <Link href={"/contacto?zona="+encodeURIComponent(landing.regionLabel)}>Consultar por {landing.regionLabel} →</Link></section>}
         <div className="seo-landing__cta-row">
           <Link href="/promociones" className="valores-cta__btn">
             Armar promoción
