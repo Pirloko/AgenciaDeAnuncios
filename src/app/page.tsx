@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Comparador from "@/components/Comparador";
 import { obtenerSitio } from "@/lib/sitios";
 import { ofertasPublicas } from "@/lib/ofertas-publicas";
@@ -95,19 +96,9 @@ export default async function Home() {
       <JsonLd data={organizationJsonLd()} />
       <header className="mast">
         <Link href="/" className="wordmark">
-          <svg width="39" height="39" viewBox="0 0 40 40" aria-hidden="true">
-            <path fill="#ff9cc7" d="M17 14h13a9 9 0 0 1 6 16l2 7-10-5H17z" />
-            <path
-              fill="#d70962"
-              d="M13 3h7a12 12 0 0 1 0 24h-8L2 32l2-10A12 12 0 0 1 13 3"
-            />
-            <path
-              stroke="white"
-              strokeWidth="2.5"
-              strokeLinecap="round"
-              d="M10 12h12m-12 6h7"
-            />
-          </svg>
+          <span className="pe-original">
+            <Image src="/logo-agencia.png" alt="" width={496} height={332} priority unoptimized />
+          </span>
           Publicaciones
           <br />
           Escort Chile

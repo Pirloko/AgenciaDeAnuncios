@@ -284,3 +284,25 @@
     grid-template-columns: 1fr auto 8px;
   }
 }
+
+/* Encuadre del logo original, con su aro verde completo. */
+.wordmark .pe-original {
+  width: clamp(64px, 20vw, 100px);
+  aspect-ratio: 1;
+  overflow: hidden;
+  position: relative;
+  flex: none;
+}
+.pe-original img {
+  position: absolute;
+  width: 187%;
+  height: auto;
+  max-width: none;
+  left: 50%;
+  top: 45%;
+  transform: translate(-46%, -50%);
+}
+@media (max-width: 360px) {
+  .mast .wordmark { font-size: 12px; gap: 5px; }
+  .mast nav a:last-child { padding: 9px; }
+}
