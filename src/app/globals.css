@@ -2217,3 +2217,92 @@ footer.foot a { color: var(--brand); font-weight: 600; }
   color: #f5d0e0;
   line-height: 1.35;
 }
+
+/* Página pública. No se aplican estilos a los formularios del panel. */
+.site-footer .public-links {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px 18px;
+  margin: 24px auto;
+  font-size: 13px;
+  color: #9d1250;
+  font-weight: 600;
+}
+.app.quote-shell,
+.app.page-valores,
+.app.page-seo-landing,
+.app.pe-info {
+  max-width: 760px;
+}
+.app.quote-shell {
+  padding-top: 22px;
+  max-width: 660px;
+}
+.quote-shell .quote-back,
+.pe-info a {
+  color: #b20a55;
+  font-weight: 600;
+  font-size: 14px;
+  text-decoration: none;
+}
+.quote-shell h1,
+.pe-info h1 {
+  font-size: clamp(28px, 5vw, 40px);
+  line-height: 1.12;
+  letter-spacing: -0.045em;
+  margin: 16px 0;
+}
+.quote-shell .cotizador .hdr {
+  display: none;
+}
+.quote-shell .cotizador {
+  border-radius: 22px;
+  background: white;
+  border: 1px solid #eae6ed;
+  padding: clamp(12px, 3vw, 26px);
+  box-shadow: 0 10px 42px #28153409;
+}
+.quote-shell .result .summary {
+  background: #fff3f8;
+  color: #231b33;
+  border-radius: 16px;
+  padding: 18px;
+}
+.quote-shell .q {
+  letter-spacing: -0.035em;
+}
+.pe-info {
+  padding-top: 32px;
+  padding-bottom: 40px;
+}
+.pe-info h2 {
+  font-size: 19px;
+  margin: 26px 0 6px;
+}
+.pe-info p {
+  line-height: 1.7;
+  color: #48485e;
+  margin: 0 0 14px;
+}
+.pe-info .pe-contact {
+  display: inline-block;
+  background: #bd0958;
+  color: #fff;
+  padding: 14px 18px;
+  border-radius: 12px;
+  margin-top: 14px;
+}
+
+.quote-frame {
+  scroll-margin-top: 106px;
+}
+.quote-shell .wa {
+  background: #087546;
+}
+.quote-shell .result:focus {
+  outline: none;
+}
+.quote-shell .result .price {
+  font-size: clamp(32px, 10vw, 48px);
+}

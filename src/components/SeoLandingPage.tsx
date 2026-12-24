@@ -30,10 +30,10 @@ const COPY: Record<
 > = {
   publicaciones: {
     path: "/publicaciones-escort-chile",
-    title: "Publicaciones escort Chile | Publiescort y avisos destacados",
+    title: "Publicar y renovar un aviso en Chile | Pasos y plazos",
     description:
       "Publicaciones escort y publiescort en todo Chile. Cotiza anuncios escort en Skokka, Locanto, Chimbis, Escorcitas, SimpleEscorts, Wenas y Gemidos. Agencia desde 2015.",
-    h1: "Publicaciones escort en Chile",
+    h1: "Cómo gestionar y renovar tu publicación",
     intro: [
       "Somos una agencia de publicaciones escort y publicidad para escort (publiescort) en todo Chile. Cotizas el aviso, te armamos el texto que vende y publicamos o destacamos en las páginas que más llaman.",
       "Trabajamos Skokka, Locanto, Chimbis, Escorcitas, SimpleEscorts, Wenas y Gemidos. Atendemos sur, centro-sur y regiones: Puerto Montt, Concepción, Temuco, Rancagua y más.",
@@ -55,10 +55,10 @@ const COPY: Record<
   },
   anuncios: {
     path: "/anuncios-escort-chile",
-    title: "Anuncios escort Chile | Cotiza y publica en las mejores páginas",
+    title: "Tipos de avisos destacados | Planes y horarios",
     description:
-      "Anuncios escort en Chile con precio al instante. Publicamos y destacamos tu aviso en Skokka, Locanto, Chimbis y más. Textos que venden y packs por presupuesto.",
-    h1: "Anuncios escort en Chile",
+      "Tipos de avisos destacados y sus diferencias con precio al instante. Publicamos y destacamos tu aviso en Skokka, Locanto, Chimbis y más. Textos que venden y packs por presupuesto.",
+    h1: "Tipos de avisos destacados y sus diferencias",
     intro: [
       "Si buscas anuncios escort o publicidad escort en Chile con precio al tiro, aquí cotizas página por página o armas una promoción según tu presupuesto.",
       "Desde 2015 ayudamos a publicar y destacar avisos: Skokka, Locanto, Chimbis, Escorcitas, SimpleEscorts, Wenas y Gemidos. WhatsApp listo cuando elijas el pack.",
@@ -171,6 +171,8 @@ export default function SeoLandingPage({ kind }: { kind: LandingKind }) {
 
       <article className="anuncios-article seo-landing">
         <h1 className="anuncios-title">{c.h1}</h1>
+        {kind==="publicaciones" && <p>Para renovar, indica la plataforma, ciudad y fecha de vencimiento. Confirma el nuevo precio y la fecha de inicio antes de pedir otra publicación. El período anterior puede tener una tarifa diferente.</p>}
+        {kind==="anuncios" && <p>Una subida devuelve el aviso al inicio del listado. Una franja define cuándo ocurre. Un destacado visual cambia su presentación. Revisa qué incluye cada plan antes de comparar precios.</p>}
         {c.intro.map((p) => (
           <p key={p.slice(0, 40)} className="anuncios-intro">
             {p}
@@ -219,13 +221,10 @@ export default function SeoLandingPage({ kind }: { kind: LandingKind }) {
 
         {kind === "donde" && (
           <section className="anuncios-block">
-            <h2 className="anuncios-h2">Panorama del mercado en Chile</h2>
+            <h2 className="anuncios-h2">Cómo comparar dos planes</h2>
             <p className="anuncios-intro">
-              Además de las páginas de anuncios destacados, en Chile existen otros nombres que la
-              gente busca: <b>Alcoba</b> / alcoba.cl (más asociado a habitaciones o piezas) y{" "}
-              <b>Comunidad Escort</b> / comunidadescort.cl. Si lo que necesitas es{" "}
-              <b>publicar o destacar un anuncio</b>, el camino es cotizar aquí en
-              publicacionesescort.cl — no somos esas marcas; somos la agencia que te arma el aviso.
+              Compara la misma duración y zona. En Skokka un horario cubre una franja y en Locanto el paquete dura siete días. Para comparar el gasto diario, divide el total del plan por sus días de vigencia.{" "}
+              <Link href="/#comparar">Comparar precios por duración</Link>
             </p>
           </section>
         )}

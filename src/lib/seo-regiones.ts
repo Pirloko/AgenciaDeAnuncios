@@ -18,10 +18,10 @@ export const PUBLICIDAD_LANDINGS: PublicidadLanding[] = [
   {
     slug: "chile",
     path: "/publicidad-escort-chile",
-    title: "Publicidad escort Chile | Agencia de publicaciones desde 2015",
+    title: "Cobertura de publicaciones por región en Chile",
     description:
       "Publicidad escort y publicidad para escort en todo Chile. Cotiza avisos destacados en Skokka, Chimbis, Escorcitas, Locanto, Wenas y Gemidos. Sur, centro y regiones.",
-    h1: "Publicidad escort en Chile",
+    h1: "Cobertura por región en Chile",
     regionLabel: "Todo Chile",
     cities: [],
     intro: [
@@ -103,22 +103,22 @@ export const PUBLICIDAD_LANDINGS: PublicidadLanding[] = [
   {
     slug: "biobio",
     path: "/publicidad-escort-biobio",
-    title: "Publicidad escort Biobío | Concepción, Talcahuano, Chillán",
+    title: "Publicidad escort Biobío | Concepción, Talcahuano, Los Ángeles",
     description:
-      "Publicidad para escort en el Biobío: Concepción, Talcahuano, Chillán y Los Ángeles. Cotiza Skokka, Chimbis, Escorcitas y más. Publicaciones desde 2015.",
+      "Publicidad para escort en el Biobío: Concepción, Talcahuano y Los Ángeles. Cotiza Skokka, Chimbis, Escorcitas y más. Publicaciones desde 2015.",
     h1: "Publicidad escort en el Biobío",
     regionLabel: "Biobío",
-    cities: ["Concepción", "Talcahuano", "Chillán", "Los Ángeles"],
+    cities: ["Concepción", "Talcahuano", "Los Ángeles"],
     intro: [
-      "Publicidad escort en Concepción, Talcahuano, Chillán y Los Ángeles. Somos agencia de publicaciones y avisos destacados para todo el Biobío.",
+      "Publicidad escort en Concepción, Talcahuano y Los Ángeles. Somos agencia de publicaciones y avisos destacados para todo el Biobío.",
       "Cotiza por página o arma una promoción según tu presupuesto. Trabajamos Skokka, Chimbis, Escorcitas, Locanto, Wenas y Gemidos.",
     ],
     destacado:
       "En Concepción y Talcahuano suele rendir combinar Skokka (franjas) con Chimbis regiones o Escorcitas según el estilo de aviso.",
     faqs: [
       {
-        q: "¿Publican en Concepción y Chillán?",
-        a: "Sí. Atendemos Concepción, Talcahuano, Chillán, Los Ángeles y el resto del Biobío. El cotizador muestra el valor según sitio y plan.",
+        q: "¿Publican en Concepción y Los Ángeles?",
+        a: "Sí. Atendemos Concepción, Talcahuano, Los Ángeles y el resto del Biobío. El cotizador muestra el valor según sitio y plan.",
       },
       {
         q: "¿Qué incluye la publicidad para escort?",
@@ -202,15 +202,15 @@ export const PUBLICIDAD_LANDINGS: PublicidadLanding[] = [
 export const PUBLICIDAD_PARA_ESCORT: PublicidadLanding = {
   slug: "para-escort",
   path: "/publicidad-para-escort",
-  title: "Publicidad para escort en Chile | Cotiza avisos destacados",
+  title: "Cómo preparar tu aviso | Texto, fotos y privacidad",
   description:
     "Publicidad para escort en todo Chile. Cotiza y destaca tu aviso en Skokka, Chimbis, Escorcitas, Locanto, Wenas y Gemidos. Precio al instante, desde 2015.",
-  h1: "Publicidad para escort en Chile",
+  h1: "Cómo preparar tu aviso y proteger tu privacidad",
   regionLabel: "Todo Chile",
   cities: [],
   intro: [
-    "Si buscas publicidad para escort, aquí cotizas el aviso antes de publicarlo. Eliges el sitio, los días, el plan o el presupuesto y ves el precio al instante.",
-    "Somos un cotizador de avisos destacados para escorts en Chile. Trabajamos Skokka, Locanto, Chimbis, Escorcitas, SimpleEscorts, Wenas y Gemidos, en Santiago y en regiones.",
+    "Define ciudad, fechas y horario. Prepara un título breve y revisa qué datos de contacto quieres hacer públicos.",
+    "Usa solo material propio. Revisa reflejos, fondos y tatuajes antes de compartir tus fotos. Indícanos qué detalles quieres ocultar antes de aprobar el aviso.",
   ],
   destacado:
     "La publicidad para escort que ofrecemos es el destacado de tu anuncio: textos que venden, opción de difuminar rostro o cubrir tatuajes, y el pack listo para pedir por WhatsApp.",

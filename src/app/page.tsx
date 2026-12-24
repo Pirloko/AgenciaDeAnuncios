@@ -1,4 +1,15 @@
-import Image from "next/image";
+import Comparador from "@/components/Comparador";
+import { obtenerSitio } from "@/lib/sitios";
+import { ofertasPublicas } from "@/lib/ofertas-publicas";
+import {
+  cargarPreciosPublicos,
+  mapaPreciosPorSitio,
+} from "@/lib/precios-publicos";
+import {
+  cargarPromosSkokkaPublicas,
+  aplicarPromosSkokkaASitio,
+} from "@/lib/promos-pagina-skokka";
+import "./portada.css";
 import Link from "next/link";
 import type { Metadata } from "next";
 import HomeBannerCarousel from "@/components/HomeBannerCarousel";
@@ -15,7 +26,7 @@ import {
   organizationJsonLd,
 } from "@/lib/seo";
 
-export const revalidate = 3600;
+export const revalidate = 60;
 
 export const metadata: Metadata = {
   title: {
@@ -36,84 +47,105 @@ export const metadata: Metadata = {
 };
 
 export default async function Home() {
-  const sitios = await listarSitios();
-
+  const [sitios, precios, promos] = await Promise.all([
+    listarSitios(),
+    cargarPreciosPublicos(),
+    cargarPromosSkokkaPublicas(),
+  ]);
+  const filas = await Promise.all(
+    sitios.map(async (s) => {
+      const base = s.disponible ? await obtenerSitio(s.slug) : null;
+      const sitio =
+        base && s.slug === "skokka"
+          ? aplicarPromosSkokkaASitio(base, promos)
+          : base;
+      const ofertas = sitio
+        ? ofertasPublicas(sitio, mapaPreciosPorSitio(precios, s.slug))
+        : [];
+      // Solo enviar el mínimo de cada duración y zona al navegador.
+      const minimos = new Map<
+        string,
+        { dias: number; zona: string | null; precio: number; plan: string }
+      >();
+      for (const o of ofertas) {
+        const key = o.dias + "-" + o.zona;
+        const precio = Number(o.price);
+        if (precio < (minimos.get(key)?.precio ?? Infinity))
+          minimos.set(key, {
+            dias: o.dias,
+            zona: o.zona,
+            precio,
+            plan:
+              s.slug === "skokka"
+                ? (o.name.includes("(madrugada)") ? "Madrugada" : "1 horario") +
+                  " · " +
+                  o.name.split(" · ")[0]
+                : s.slug === "simpleescort"
+                  ? o.name.includes("(full)")
+                    ? "4 horarios"
+                    : "1 horario"
+                  : o.name.split(" · ")[0],
+          });
+      }
+      return { ...s, tarifas: Array.from(minimos.values()) };
+    }),
+  );
   return (
-    <main className="app app--fill">
+    <main className="portada">
       <JsonLd data={organizationJsonLd()} />
-      <HomeBannerCarousel />
-      <div className="home">
-        <div className="home-logo">
-          <Image
-            src="/logo-agencia.png"
-            alt="Publicaciones Escort Chile — agencia de anuncios destacados"
-            width={496}
-            height={332}
-            className="home-logo__img"
-            sizes="(max-width: 520px) 92vw, 420px"
-            quality={95}
-            priority
-          />
-        </div>
-        <h1 className="big">
-          Publicidad para escort
+      <header className="mast">
+        <Link href="/" className="wordmark">
+          <svg width="39" height="39" viewBox="0 0 40 40" aria-hidden="true">
+            <path fill="#ff9cc7" d="M17 14h13a9 9 0 0 1 6 16l2 7-10-5H17z" />
+            <path
+              fill="#d70962"
+              d="M13 3h7a12 12 0 0 1 0 24h-8L2 32l2-10A12 12 0 0 1 13 3"
+            />
+            <path
+              stroke="white"
+              strokeWidth="2.5"
+              strokeLinecap="round"
+              d="M10 12h12m-12 6h7"
+            />
+          </svg>
+          Publicaciones
           <br />
-          en Chile
-        </h1>
-        <p className="home-since">Desde 2015 · publicacionesescort.cl</p>
-        <p className="lead">
-          Cotizador de <b>publicidad para escort</b>: eliges el sitio, armas el aviso y ves el
-          precio al instante. ¿Sin título ni textos? Te creamos uno que <b>vende</b>. Difuminamos
-          o tapamos rostro y cubrimos tatuajes si lo necesitas.
-        </p>
-        <p className="home-cta">
-          Toca el sitio, define tu aviso y te damos el precio al instante.
-        </p>
-
-        <Link href="/promociones" className="scard scard--promo">
-          <span className="scard--promo__text">
-            <span className="scard--promo__q">¿Cuánto dinero tienes?</span>
-            <span className="scard--promo__q">¿Necesitas una promoción?</span>
-            <span className="scard--promo__cta">Entra aquí</span>
-          </span>
-          <span className="go" aria-hidden="true">
-            →
-          </span>
+          Escort Chile
         </Link>
-
-        <div className="sitecards">
-          {sitios.map((s) =>
-            s.disponible ? (
-              <Link key={s.slug} href={`/${s.slug}`} className="scard">
-                <span className="slogo" style={{ color: s.color }}>
-                  {s.nombre}
-                </span>
-                <span className="sdom">{s.dominio}</span>
-                <span className="go">→</span>
-              </Link>
-            ) : (
-              <div key={s.slug} className="scard off">
-                <span className="slogo" style={{ color: s.color }}>
-                  {s.nombre}
-                </span>
-                <span className="sdom">{s.dominio}</span>
-                <span className="soon">{s.mensajePronto ?? "Pronto"}</span>
-              </div>
-            )
-          )}
-        </div>
-
-        <nav className="home-seo-links" aria-label="Guías de publicaciones escort">
-          <Link href="/publicidad-para-escort">Publicidad para escort</Link>
-          <Link href="/publicidad-escort-chile">Publicidad escort Chile</Link>
-          <Link href="/publicaciones-escort-chile">Publicaciones escort Chile</Link>
-          <Link href="/anuncios-escort-chile">Anuncios escort Chile</Link>
-          <Link href="/donde-publicar-escort-chile">Dónde publicar</Link>
+        <nav>
+          <Link href="/como-funciona">Cómo funciona</Link>
+          <Link href="/contacto">Contacto ↗</Link>
         </nav>
-
-        <HomeCiudadesSeo />
+      </header>
+      <div className="front-grid">
+        <div className="intro-pe">
+          <span>AGENCIA DE PUBLICACIONES · DESDE 2015</span>
+          <h1>
+            Publicidad para escort <em>en Chile</em>
+          </h1>
+          <p>
+            Compara precios y elige dónde publicar. Te ayudamos con el texto y
+            la privacidad de tus fotos.
+          </p>
+          <Link className="budget" href="/promociones">
+            Arma un pack según tu presupuesto <b>→</b>
+          </Link>
+        </div>
+        <Comparador sitios={filas} />
+        <aside className="extras">
+          <HomeBannerCarousel />
+          <nav aria-label="Guías">
+            <Link href="/donde-publicar-escort-chile">Dónde publicar</Link>
+            <Link href="/publicidad-para-escort">Preparar tu aviso</Link>
+            <Link href="/publicaciones-escort-chile">
+              Gestión y renovaciones
+            </Link>
+            <Link href="/anuncios-escort-chile">Tipos de destacados</Link>
+            <Link href="/publicidad-escort-chile">Cobertura en Chile</Link>
+          </nav>
+        </aside>
       </div>
-
+      <HomeCiudadesSeo />
       <SiteFooter />
     </main>
   );
