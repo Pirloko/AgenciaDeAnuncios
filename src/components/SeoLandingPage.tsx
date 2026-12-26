@@ -94,8 +94,8 @@ const COPY: Record<
         a: "Depende de tu ciudad, horarios y plata. Skokka brilla con franjas y subidas; Locanto suele ser pack de 7 días; Chimbis diferencia Santiago/RM vs regiones. Cotiza las tres y compara.",
       },
       {
-        q: "¿Qué pasa con Alcoba.cl o ComunidadEscort.cl?",
-        a: "Son sitios del mercado (habitaciones/comunidad u otros servicios). Nosotros no somos Alcoba ni Comunidad Escort: somos agencia de publicaciones y anuncios destacados. Si tu objetivo es publicar/avisar, cotiza aquí.",
+        q: "¿Dónde puedo comparar habitaciones y dónde cotizo el aviso?",
+        a: "En nuestro sitio hermano ComunidadEscort.cl puedes comparar habitaciones y condiciones de arriendo. En Publicaciones Escort Chile puedes consultar el costo de publicar tu aviso. Los dos gastos se calculan por separado.",
       },
       {
         q: "¿Puedo publicar en varias páginas a la vez?",
@@ -225,6 +225,20 @@ export default function SeoLandingPage({ kind }: { kind: LandingKind }) {
             <p className="anuncios-intro">
               Compara la misma duración y zona. En Skokka un horario cubre una franja y en Locanto el paquete dura siete días. Para comparar el gasto diario, divide el total del plan por sus días de vigencia.{" "}
               <Link href="/#comparar">Comparar precios por duración</Link>
+            </p>
+            <h2 className="anuncios-h2">Si viajas, separa los días de aviso de las noches de arriendo</h2>
+            <p className="anuncios-intro">
+              Si llegas el viernes y sales el domingo, son dos noches de alojamiento.
+              Si quieres que el aviso aparezca los tres días, revisa también la hora
+              de activación y vencimiento. Suma el total del aviso y el de la estadía
+              con sus cargos adicionales. Reserva aparte el dinero de la garantía
+              si es reembolsable.
+            </p>
+            <p className="anuncios-intro">
+              En nuestro sitio hermano ComunidadEscort.cl puedes consultar la{" "}
+              <a href="https://comunidadescort.cl/guia/arriendo-de-habitaciones-en-chile/">
+                guía para comparar habitaciones, abonos y cargos por estadía
+              </a>.
             </p>
           </section>
         )}
